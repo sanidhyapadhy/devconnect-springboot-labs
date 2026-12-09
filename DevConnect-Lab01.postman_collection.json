@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "DevConnect Lab 01",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "developerId", "value": "1" },
+    { "key": "projectId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Create Developer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/v1/developers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Kumar\",\n  \"email\": \"asha@example.com\",\n  \"phoneNumber\": \"9000000001\",\n  \"bio\": \"Spring developer\",\n  \"city\": \"Bangalore\",\n  \"skills\": [\"Java\", \"Spring\"],\n  \"linkedInUrl\": \"https://linkedin.example/asha\",\n  \"githubUrl\": \"https://github.example/asha\",\n  \"yearsOfExperience\": 3\n}"
+        }
+      }
+    },
+    { "name": "List Developers", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/developers" } },
+    { "name": "Get Developer", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/developers/{{developerId}}" } },
+    { "name": "Search Developer Skill", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/developers/search?skill=Spring" } },
+    {
+      "name": "Replace Developer",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/v1/developers/{{developerId}}",
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Asha Kumar\",\n  \"email\": \"asha@example.com\",\n  \"phoneNumber\": \"9000000001\",\n  \"bio\": \"Senior Spring developer\",\n  \"city\": \"Bangalore\",\n  \"skills\": [\"Java\", \"Spring\", \"PostgreSQL\"],\n  \"linkedInUrl\": \"https://linkedin.example/asha\",\n  \"githubUrl\": \"https://github.example/asha\",\n  \"yearsOfExperience\": 4\n}" }
+      }
+    },
+    {
+      "name": "Patch Developer",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/v1/developers/{{developerId}}",
+        "body": { "mode": "raw", "raw": "{ \"city\": \"Hyderabad\", \"skills\": [\"Java\"] }" }
+      }
+    },
+    {
+      "name": "Create Project",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/v1/projects",
+        "body": { "mode": "raw", "raw": "{\n  \"projectTitle\": \"Dev Portal\",\n  \"projectDescription\": \"Developer networking platform\",\n  \"skills\": [\"Java\", \"Spring\"],\n  \"projectOwnerId\": 1,\n  \"gitHubUrl\": \"https://github.example/dev-portal\",\n  \"memberIds\": [1]\n}" }
+      }
+    },
+    { "name": "List Projects", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects" } },
+    { "name": "Get Project", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects/{{projectId}}" } },
+    { "name": "Search Project Skill", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects/search?skill=Spring" } },
+    { "name": "Get Projects by Developer", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects/developer/{{developerId}}" } },
+    {
+      "name": "Replace Project",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+        "body": { "mode": "raw", "raw": "{\n  \"projectTitle\": \"Dev Portal\",\n  \"projectDescription\": \"Updated developer networking platform\",\n  \"skills\": [\"Java\", \"Spring\", \"PostgreSQL\"],\n  \"projectOwnerId\": 1,\n  \"gitHubUrl\": \"https://github.example/dev-portal\",\n  \"memberIds\": [1]\n}" }
+      }
+    },
+    {
+      "name": "Patch Project",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+        "body": { "mode": "raw", "raw": "{ \"projectDescription\": \"Patched description\", \"memberIds\": [1] }" }
+      }
+    }
+  ]
+}

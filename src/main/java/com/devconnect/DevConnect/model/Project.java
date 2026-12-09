@@ -24,7 +24,8 @@ public class Project {
 
     @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(name = "project_skills",
-            joinColumns = @JoinColumn(name = "projectId"))
+            joinColumns = @JoinColumn(name = "project_id"))
+    @Column(name = "skill")
     private List<String> skills = new ArrayList<>();
 
     @Column(name = "project_owner_id",
@@ -38,12 +39,22 @@ public class Project {
     private String gitHubUrl;
 
     @ElementCollection(fetch = FetchType.LAZY)
-    @CollectionTable(name = "project_members")
-    private List<Long> memberIds;
+    @CollectionTable(name = "project_members",
+            joinColumns = @JoinColumn(name = "project_id"))
+    @Column(name = "member_id")
+    private List<Long> memberIds = new ArrayList<>();
+
+    @Column(name = "updated_at")
+    private LocalDateTime projectUpdatedAt;
 
     @PrePersist
     protected void onCreate() {
         this.projectCreatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.projectUpdatedAt = LocalDateTime.now();
     }
 
     public Project() {}
@@ -78,7 +89,7 @@ public class Project {
     }
 
     public void setSkills(List<String> skills) {
-        this.skills = skills;
+        this.skills = skills == null ? new ArrayList<>() : new ArrayList<>(skills);
     }
 
     public Long getProjectOwnerId() {
@@ -110,6 +121,10 @@ public class Project {
     }
 
     public void setMemberIds(List<Long> memberIds) {
-        this.memberIds = memberIds;
+        this.memberIds = memberIds == null ? new ArrayList<>() : new ArrayList<>(memberIds);
+    }
+
+    public LocalDateTime getProjectUpdatedAt() {
+        return projectUpdatedAt;
     }
 }

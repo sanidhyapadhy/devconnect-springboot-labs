@@ -49,7 +49,8 @@ public class Developer {
 
     @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(name = "developer_skills",
-                    joinColumns = @JoinColumn(name = "id"))
+                    joinColumns = @JoinColumn(name = "developer_id"))
+    @Column(name = "skill")
     private List<String> skills = new ArrayList<>();
 
     @Column(name ="linkedin_url")
@@ -127,9 +128,7 @@ public class Developer {
 
     // Is this method safe?
     public void setSkills(List<String> skills) {
-        if (skills == null) {
-            this.skills = skills;
-        }
+        this.skills = skills == null ? new ArrayList<>() : new ArrayList<>(skills);
     }
 
     public void addSkill(String skill) {
